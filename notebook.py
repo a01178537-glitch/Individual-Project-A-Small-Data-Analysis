@@ -4,6 +4,7 @@ import pandas as pd
 df_complete = pd.read_csv('observations-2026-12-8T14_47_33.csv')
 
 df = df_complete[df_complete["determinand.prefLabel"] == 'Nitrate as N']
+df["result"] = pd.to_numeric(df["result"], errors="coerce")
 
 df.shape
 
