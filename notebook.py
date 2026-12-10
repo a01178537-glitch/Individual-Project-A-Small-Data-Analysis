@@ -60,3 +60,9 @@ def classify(value):
 
 results_classify = classify(7.87), classify(8.4), classify(7.01), classify(5.67), classify(10.1), classify(4.73)
 print(results_classify)
+
+import matplotlib.pyplot as plt
+averages.plot(kind="bar", title="Average Nitrate as N Concentration by Sampling Point")
+plt.xlabel("Sampling Point")
+plt.ylabel("mg/L")
+plt.show()
