@@ -35,9 +35,10 @@ def max_place(list, data):
 maxname = max_place(list_averages, averages)
 print(f"The place with the highest nitrate concentration is {maxname}")
 
-sorted_averages = averages.sort_values(ascending=False)
-max_average = sorted_averages.max()
-differences = max_average - sorted_averages
-sorted_differences = differences.sort_values()
+# Finds the highest average concentration and where it was found. 
+# Then finds the difference between the maximum value to the other values.
+# After, it sorts the data frame from the highest difference place to the lowest
+max_average = averages.max()
+differences = max_average - averages
+sorted_differences = differences.sort_values(ascending=False)
 print(f"The differences of Nitrate concentration compared to {maxname} are {sorted_differences}")
-
