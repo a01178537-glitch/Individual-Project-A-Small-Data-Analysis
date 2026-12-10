@@ -3,6 +3,7 @@
 import pandas as pd
 df_complete = pd.read_csv('observations-2026-12-8T14_47_33.csv')
 
+# Clean the data frame so that the only determinand is Nitrate
 df = df_complete[df_complete["determinand.prefLabel"] == 'Nitrate as N']
 df["result"] = pd.to_numeric(df["result"], errors="coerce")
 
@@ -12,12 +13,15 @@ df.info()
 
 df.describe()
 
+# Find the averages of each sampling point by their many results
 averages = df.groupby('samplingPoint.prefLabel')['result'].mean()
 
+# Create a list that contains the averages, without the names
 list_averages = []
 for value in averages:
   list_averages.append(value)
 
+# Function that takes the highest value in the list, and finds the place with an equal value, returning the name of the place.
 def max_place(list, data):
   """ Returns the name of the place with the highest average concentration"""
   maxlist = max(list)
@@ -27,7 +31,7 @@ def max_place(list, data):
     if value == highest_value:
       highest_name = key
   return highest_name
-
+  
 maxname = max_place(list_averages, averages)
 print(f"The place with the highest nitrate concentration is {maxname}")
 
