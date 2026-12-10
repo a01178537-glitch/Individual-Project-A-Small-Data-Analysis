@@ -42,3 +42,21 @@ max_average = averages.max()
 differences = max_average - averages
 sorted_differences = differences.sort_values(ascending=False)
 print(f"The differences of Nitrate concentration compared to {maxname} are {sorted_differences}")
+
+def classify(value):
+  """ Classifies nitrate concentrations into categories """
+  if value < 1.13:
+    return "Very Low"
+  elif value <= 2.26:
+    return "Low"
+  elif value <= 4.51:
+    return "Moderately low"
+  elif value <= 6.77:
+    return "Moderate"
+  elif value <= 9.03:
+    return "High"
+  else:
+    return "Very high"
+
+results_classify = classify(7.87), classify(8.4), classify(7.01), classify(5.67), classify(10.1), classify(4.73)
+print(results_classify)
