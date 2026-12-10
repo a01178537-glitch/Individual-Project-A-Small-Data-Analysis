@@ -10,3 +10,12 @@ df.shape
 df.info()
 
 df.describe()
+
+def function1(data, column1, column2):
+  averages = data.groupby(column1)[column2].mean()
+  sorted_averages = averages.sort_values(ascending=False)
+  return sorted_averages
+
+results_function1 = function1(df, 'samplingPoint.prefLabel', 'result')
+print(results_function1)
+
