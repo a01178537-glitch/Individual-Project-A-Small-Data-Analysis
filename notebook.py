@@ -12,6 +12,7 @@ df.info()
 df.describe()
 
 def average(data, column1, column2):
+  """ Return the average column 2 for each column 1 in the df"""
   averages = data.groupby(column1)[column2].mean()
   sorted_averages = averages.sort_values(ascending=False)
   return sorted_averages
@@ -25,6 +26,7 @@ highest_value = results_averages.max()
 print(f"The sampling location with the highest average nitrate concentration is {highest_name} with a concentration of: {highest_value:.3f} mg/L")
 
 def differences(data, column1, column2):
+  """ Return the difference between the highest average and the averages of all other objects in column 2"""
   averages = data.groupby(column1)[column2].mean()
   sorted_averages = averages.sort_values(ascending=False)
   max_average = sorted_averages.max()
