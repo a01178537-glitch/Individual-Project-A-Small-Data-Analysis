@@ -66,3 +66,34 @@ averages.plot(kind="bar", title="Average Nitrate as N Concentration by Sampling 
 plt.xlabel("Sampling Point")
 plt.ylabel("mg/L")
 plt.show()
+
+%%writefile values.py
+def classify(value):
+  """ Classifies nitrate concentrations into categories """
+  if value < 1.13:
+    return "Very Low"
+  elif value <= 2.26:
+    return "Low"
+  elif value <= 4.51:
+    return "Moderately low"
+  elif value <= 6.77:
+    return "Moderate"
+  elif value <= 9.03:
+    return "High"
+  else:
+    return "Very high"
+
+%%writefile test_values.py
+
+from values import classify
+
+def test_low():
+    assert classify(2.26) == "Low"
+
+def test_moderate():
+    assert classify(6.7) == "Moderate"
+
+import sys
+
+!"{sys.executable}" -m pytest test_values.py -q
+
