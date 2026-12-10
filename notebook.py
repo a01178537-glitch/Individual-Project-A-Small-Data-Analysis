@@ -11,8 +11,6 @@ df.info()
 
 df.describe()
 
-import pandas as pd
-
 def average(data, column1, column2):
   averages = data.groupby(column1)[column2].mean()
   sorted_averages = averages.sort_values(ascending=False)
@@ -20,8 +18,11 @@ def average(data, column1, column2):
 
 results_averages = average(df, 'samplingPoint.prefLabel', 'result')
 
+# Get only the name and value of the highest average concentration
+highest_name = results_averages.idxmax()
+highest_value = results_averages.max()
 
-print(results_averages)
+print(f"The sampling location with the highest average nitrate concentration is {highest_name} with a concentration of: {highest_value:.3f} mg/L")
 
 def differences(data, column1, column2):
   averages = data.groupby(column1)[column2].mean()
