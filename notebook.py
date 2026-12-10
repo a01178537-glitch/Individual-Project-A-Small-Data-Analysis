@@ -11,17 +11,28 @@ df.info()
 
 df.describe()
 
-def function1(data, column1, column2):
+import pandas as pd
+
+def average(data, column1, column2):
+  averages = data.groupby(column1)[column2].mean()
+  sorted_averages = averages.sort_values(ascending=False)
+  return sorted_averages
+
+results_averages = average(df, 'samplingPoint.prefLabel', 'result')
+
+
+print(results_averages)
+
+def differences(data, column1, column2):
   averages = data.groupby(column1)[column2].mean()
   sorted_averages = averages.sort_values(ascending=False)
   max_average = sorted_averages.max()
   differences = max_average - sorted_averages
-  sorted_differences = differences.sort_values
-  return sorted_averages, sorted_differences
+  sorted_differences = differences.sort_values()
+  return sorted_differences
 
-results_function1 = function1(df, 'samplingPoint.prefLabel', 'result')
-print(results_function1)
-
+results_differences = differences(df, 'samplingPoint.prefLabel', 'result')
+print(results_differences)
 
 def classify(value):
     if value < 1.13:
