@@ -12,31 +12,30 @@ df.info()
 
 df.describe()
 
-def average(data, column1, column2):
-  """ Return the average column 2 for each column 1 in the df"""
-  averages = data.groupby(column1)[column2].mean()
-  sorted_averages = averages.sort_values(ascending=False)
-  return sorted_averages
+averages = df.groupby('samplingPoint.prefLabel')['result'].mean()
 
-results_averages = average(df, 'samplingPoint.prefLabel', 'result')
+list_averages = []
+for value in averages:
+  list_averages.append(value)
 
-# Get only the name and value of the highest average concentration
-highest_name = results_averages.idxmax()
-highest_value = results_averages.max()
+def max_place(list, data):
+  """ Returns the name of the place with the highest average concentration"""
+  maxlist = max(list)
+  highest_value = maxlist
+  highest_name = 0
+  for key, value in data.items():
+    if value == highest_value:
+      highest_name = key
+  return highest_name
 
-print(f"The sampling location with the highest average nitrate concentration is {highest_name} with a concentration of: {highest_value:.3f} mg/L")
+maxname = max_place(list_averages, averages)
+print(f"The place with the highest nitrate concentration is {maxname}")
 
-def differences(data, column1, column2):
-  """ Return the difference between the highest average and the averages of all other objects in column 2"""
-  averages = data.groupby(column1)[column2].mean()
-  sorted_averages = averages.sort_values(ascending=False)
-  max_average = sorted_averages.max()
-  differences = max_average - sorted_averages
-  sorted_differences = differences.sort_values()
-  return sorted_differences
-
-results_differences = differences(df, 'samplingPoint.prefLabel', 'result')
-print(results_differences)
+sorted_averages = averages.sort_values(ascending=False)
+max_average = sorted_averages.max()
+differences = max_average - sorted_averages
+sorted_differences = differences.sort_values()
+print(f"The differences of Nitrate concentration compared to {maxname} are {sorted_differences}")
 
 def classify(value):
     if value < 1.13:
@@ -55,6 +54,5 @@ def classify(value):
 averages = df.groupby('samplingPoint.prefLabel')['result'].mean()
 sorted_averages = averages.sort_values(ascending=False)
 print(sorted_averages)
-# Map the classify function to each element in the Series
 
 print(results_function2)
