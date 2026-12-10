@@ -21,3 +21,25 @@ def function1(data, column1, column2):
 
 results_function1 = function1(df, 'samplingPoint.prefLabel', 'result')
 print(results_function1)
+
+
+def classify(value):
+    if value < 1.13:
+      return "Very Low"
+    elif value <= 2.26:
+      return "Low"
+    elif value <= 4.51:
+      return "Moderately low"
+    elif value <= 6.77:
+      return "Moderate"
+    elif value <= 9.03:
+      return "High"
+    else:
+      return "Very high"
+
+averages = df.groupby('samplingPoint.prefLabel')['result'].mean()
+sorted_averages = averages.sort_values(ascending=False)
+print(sorted_averages)
+# Map the classify function to each element in the Series
+
+print(results_function2)
