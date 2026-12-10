@@ -14,8 +14,10 @@ df.describe()
 def function1(data, column1, column2):
   averages = data.groupby(column1)[column2].mean()
   sorted_averages = averages.sort_values(ascending=False)
-  return sorted_averages
+  max_average = sorted_averages.max()
+  differences = max_average - sorted_averages
+  sorted_differences = differences.sort_values
+  return sorted_averages, sorted_differences
 
 results_function1 = function1(df, 'samplingPoint.prefLabel', 'result')
 print(results_function1)
-
