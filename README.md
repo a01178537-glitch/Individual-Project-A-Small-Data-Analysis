@@ -1,14 +1,13 @@
-# MA719-7-AU-
-
 # MA719-7-AU/AT Project
 
-My analysis of the penguin dataset.
+My analysis of the Water Quality on Nitrate as N of Colchester 
 
 ## Files
 
-- lab10_analysis.ipynb - my notebook
-- penguins.csv - the data
-
+- notebook.py - project notebook
+- observations-2026-12-8T14_47_33.csv - the data
+- lab10_analysis.ipynb - class notebook
+  
 ## Question
 
 (the question I plan to answer)
