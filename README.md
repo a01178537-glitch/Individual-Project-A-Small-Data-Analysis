@@ -1,6 +1,17 @@
 # MA719-7-AU-
 
+# MA719-7-AU/AT Project
 
+My analysis of the penguin dataset.
+
+## Files
+
+- lab10_analysis.ipynb - my notebook
+- penguins.csv - the data
+
+## Question
+
+(the question I plan to answer)
 
 Features	Main functionalities
 Technologies Used	Python, SQL, R, libraries, etc.
