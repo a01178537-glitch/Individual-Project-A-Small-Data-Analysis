@@ -39,6 +39,7 @@ differences = max_average - averages
 sorted_differences = differences.sort_values(ascending=False)
 print(f"The differences of Nitrate concentration compared to {maxname} are {sorted_differences}")
 
+# Function that according to historical records of water quality, classifies a quantity of Nitrate as N found in the water.
 def classify(value):
   """ Classifies nitrate concentrations into categories """
   if value < 1.13:
@@ -54,15 +55,18 @@ def classify(value):
   else:
     return "Very high"
 
+# Running the function with the different average concentrations
 results_classify = classify(7.87), classify(8.4), classify(7.01), classify(5.67), classify(10.1), classify(4.73)
 print(results_classify)
 
+# Creating a bar plot that shows the average concentration in de different sampling points, compared to each other in a range of 1-10.
 import matplotlib.pyplot as plt
 averages.plot(kind="bar", title="Average Nitrate as N Concentration by Sampling Point")
 plt.xlabel("Sampling Point")
 plt.ylabel("mg/L")
 plt.show()
 
+# defining the function in the file values
 %%writefile values.py
 def classify(value):
   """ Classifies nitrate concentrations into categories """
@@ -79,6 +83,7 @@ def classify(value):
   else:
     return "Very high"
 
+# Checking the results of the function with assert in another file that imports the function.
 %%writefile test_values.py
 
 from values import classify
@@ -92,6 +97,8 @@ def test_moderate():
 
 def test_high():
     assert classify(6.78) == "High"
+
+#Checking with sys
 
 import sys
 
