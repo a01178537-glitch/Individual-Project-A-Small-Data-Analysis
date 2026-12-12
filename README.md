@@ -1,6 +1,6 @@
 # MA719-7-AU/AT Project - Isabella Loaiza Soto 
 
-My analysis of the Water Quality in Colchester, specifically on Nitrate as. The purpose is to average the different concentrations of Nitrate as N in different sampling points throughout the city for multiple days, and find the highest one, categorize them accordingly to historic records, and compare the different sampling point's averages.
+My analysis of the Water Quality in Colchester, specifically on Nitrate as N. The purpose is to average the different concentrations of Nitrate as N in different sampling points throughout the city for multiple days, and find the highest one, categorize them accordingly to historic records, and compare the different sampling point's averages.
 ## Files
 
 - analysis.py - project notebook with code
