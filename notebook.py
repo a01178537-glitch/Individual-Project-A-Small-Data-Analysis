@@ -1,9 +1,6 @@
-# Which sampling location has the highest average nitrate concentration, and how much does it differ from the other locations?
-
 import pandas as pd
 df_complete = pd.read_csv('observations-2026-12-8T14_47_33.csv')
 
-# Clean the data frame so that the only determinand is Nitrate
 df = df_complete[df_complete["determinand.prefLabel"] == 'Nitrate as N']
 df["result"] = pd.to_numeric(df["result"], errors="coerce")
 
@@ -15,7 +12,6 @@ df.describe()
 
 # Find the averages of each sampling point by their many results
 averages = df.groupby('samplingPoint.prefLabel')['result'].mean()
-
 # Create a list that contains the averages, without the names
 list_averages = []
 for value in averages:
@@ -31,7 +27,7 @@ def max_place(list, data):
     if value == highest_value:
       highest_name = key
   return highest_name
-  
+
 maxname = max_place(list_averages, averages)
 print(f"The place with the highest nitrate concentration is {maxname}")
 
@@ -87,13 +83,42 @@ def classify(value):
 
 from values import classify
 
+
 def test_low():
     assert classify(2.26) == "Low"
 
 def test_moderate():
     assert classify(6.7) == "Moderate"
 
+def test_high():
+    assert classify(6.78) == "High"
+
 import sys
 
 !"{sys.executable}" -m pytest test_values.py -q
 
+%%writefile names.py
+def max_place(list, data):
+  """ Returns the name of the place with the highest average concentration"""
+  maxlist = max(list)
+  highest_value = maxlist
+  highest_name = 0
+  for key, value in data.items():
+    if value == highest_value:
+      highest_name = key
+  return highest_name
+
+%%writefile test_names.py
+
+from names import max_place
+
+# The function is only tested once since it has only one possible outcome.
+def test_name():
+   averages = {"A": 10, "B": 20, "C": 15}
+   list_averages = list(averages.values())
+
+assert max_place(list_averages, averages) == "ROMAN RIVER BOUNSTEAD BRIDGE"
+
+import sys
+
+!"{sys.executable}" -m pytest test_values.py -q
