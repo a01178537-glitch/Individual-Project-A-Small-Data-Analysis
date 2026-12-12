@@ -3,7 +3,8 @@
 My analysis of the Water Quality in Colchester, specifically on Nitrate as N. The purpose is to average the different concentrations of Nitrate as N in different sampling points throughout the city for multiple days, and find the highest one, categorize them accordingly to historic records, and compare the different sampling point's averages.
 ## Files
 
-- analysis.py - project notebook with code
+- analysis.py - project notebook with code and code history
+- MA719_Project (1).ipynb - notebook with ran cells
 - observations-2026-12-8T14_47_33.csv - the data
   
 ## Question
